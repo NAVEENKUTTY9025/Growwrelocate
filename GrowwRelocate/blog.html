@@ -632,10 +632,10 @@
             if (!container) return;
 
             // This map function creates the HTML for each card based on the data above.
-            // The onclick events on the DIV and the Anchor tag now point to the specific topic link.
+            // FIXED THE ICON VISIBILITY HERE: Swapped bg-primary/10 and text-primary with bg-secondary/10 and text-secondary
             container.innerHTML = blogTopicsData.map(topic => `
                 <div class="bg-card-theme p-8 rounded-2xl border border-theme shadow-lg flex flex-col items-start transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl group cursor-pointer fade-in-up" onclick="window.location.href='${topic.link}'">
-                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-3xl mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                    <div class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center text-secondary text-3xl mb-6 group-hover:bg-secondary group-hover:text-primary transition-colors duration-300">
                         <i class="${topic.icon}"></i>
                     </div>
                     <h3 class="text-2xl font-bold mb-3 text-heading-theme">${topic.title}</h3>

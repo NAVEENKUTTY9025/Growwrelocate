@@ -22,28 +22,14 @@
                         sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        // GrowwRelocate Theme
-                        primary: {
-                            DEFAULT: '#1E293B', // Slate 800
-                            light: '#334155',   // Slate 700
-                        },
-                        secondary: {
-                            DEFAULT: '#F59E0B', // Amber 500
-                            dark: '#D97706',    // Amber 600
-                            light: '#FBBF24',   // Amber 400
-                        },
-                        bg: {
-                            DEFAULT: '#F8FAFC', // Slate 50
-                            dark: '#020617',    // Slate 950
-                        },
-                        card: {
-                            DEFAULT: '#FFFFFF',
-                            dark: '#1E293B',    // Slate 800 (Card bg in dark mode)
-                        }
+                        primary: '#1E293B',   // Relocate Slate/Navy
+                        secondary: '#F59E0B', // Relocate Amber
+                        bglight: '#F8FAFC',   // Relocate Alt Light Background
+                        bgdark: '#020617',    // Relocate Dark Background
+                        carddark: '#1E293B',  // Relocate Dark Card
                     },
                     animation: {
-                        'float': 'float 6s infinite ease-in-out',
-                        'fadeInUp': 'fadeInUp 0.8s ease-out',
+                        'fadeInUp': 'fadeInUp 0.5s ease-out',
                     }
                 }
             }
@@ -53,7 +39,10 @@
     <style type="text/tailwindcss">
         @layer components {
             .form-input {
-                @apply w-full pl-10 pr-4 py-3 border-2 border-gray-200 bg-white text-primary rounded-lg focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none dark:bg-slate-900 dark:text-white dark:border-slate-700 text-sm;
+                @apply w-full pl-9 pr-3 py-2 border border-gray-300 bg-white text-primary rounded-lg focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all outline-none dark:bg-black/20 dark:text-white dark:border-gray-700 text-xs;
+            }
+            .social-btn {
+                @apply w-full flex items-center justify-center gap-2 py-2 border border-gray-300 dark:border-gray-700 rounded-lg text-xs font-bold text-primary dark:text-white hover:bg-gray-50 dark:hover:bg-white/5 transition-colors duration-300;
             }
         }
     </style>
@@ -63,254 +52,203 @@
         html, body {
             margin: 0;
             padding: 0;
-            /* Default to auto height for better scrolling on mobile/tablet/small laptops */
-            height: auto;
-            overflow-x: hidden;
-        }
-
-        /* LARGE DESKTOP ONLY (Above 1024px): Fixed height to prevent scrollbar if content fits */
-        @media (min-width: 1025px) {
-            html, body {
-                height: 100vh;
-                overflow: hidden;
-            }
+            height: 100vh;
+            overflow: hidden;
         }
 
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-        }
-
         .animate-fade-in-up {
-            animation: fadeInUp 0.6s ease-out forwards;
+            animation: fadeInUp 0.5s ease-out forwards;
         }
-
-        .animate-float {
-            animation: float 3s ease-in-out infinite;
+        
+        /* Ensures body smooth transitions for dark mode */
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
     </style>
 </head>
-<body class="font-sans bg-bg text-primary transition-colors duration-300 dark:bg-bg-dark dark:text-gray-200">
+<body class="font-sans bg-bglight text-primary dark:bg-bgdark dark:text-gray-200">
 
-    <nav class="bg-primary shadow-lg flex-shrink-0 relative z-50 h-[70px]">
-        <div class="max-w-[1400px] mx-auto px-4 h-full flex justify-between items-center">
-
+    <nav class="bg-[#1E293B] dark:bg-black shadow-lg flex-shrink-0 relative z-50 h-20 border-b border-white/5">
+        <div class="max-w-[1400px] mx-auto px-6 h-full flex justify-between items-center">
+            
             <a href="index.html" class="flex items-center gap-3 no-underline transition-transform duration-300 hover:scale-105">
-                <div class="w-10 h-10 bg-secondary rounded-full flex items-center justify-center font-extrabold text-lg text-primary shrink-0 shadow-lg border-2 border-primary">
+                <div class="w-10 h-10 md:w-12 md:h-12 bg-secondary rounded-full flex items-center justify-center font-extrabold text-lg md:text-xl text-primary shrink-0 shadow-lg">
                     GR
                 </div>
-                <div class="flex flex-col">
-                    <span class="text-xl font-bold text-white leading-tight">GrowwRelocate</span>
-                    <span class="text-[10px] text-secondary font-medium block -mt-0.5">Seamless Moves</span>
+                <div>
+                    <div class="text-xl md:text-2xl font-bold text-white">GrowwRelocate</div>
+                    <span class="text-[10px] md:text-xs text-secondary block -mt-1 font-medium">Seamless Moves</span>
                 </div>
             </a>
 
             <div class="flex items-center gap-2">
-                <button id="themeToggle" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-white hover:bg-secondary hover:text-primary transition-colors" title="Toggle Dark Mode">
+                <button id="themeToggle" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-white hover:bg-secondary hover:text-primary transition-all duration-300" title="Toggle Dark Mode">
                     <i class="fas fa-sun text-sm hidden dark:inline-block"></i>
                     <i class="fas fa-moon text-sm dark:hidden"></i>
                 </button>
-
-                <button id="rtlToggle" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-white hover:bg-secondary hover:text-primary transition-colors" title="Toggle RTL">
-                    <i class="fas fa-language text-lg"></i>
+                <button id="rtlToggle" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center text-white hover:bg-secondary hover:text-primary transition-all duration-300" title="Toggle RTL">
+                    <i class="fas fa-language text-sm"></i>
                 </button>
             </div>
-
         </div>
     </nav>
 
-    <section class="flex items-center justify-center px-4 bg-bg dark:bg-bg-dark min-h-[calc(100vh-70px)] py-12 xl:py-0">
+    <section class="flex items-center justify-center px-4 h-[calc(100vh-80px)] relative">
         
-        <div class="max-w-4xl w-full grid lg:grid-cols-2 bg-white dark:bg-card-dark rounded-2xl overflow-hidden shadow-2xl border border-gray-200 dark:border-slate-700 animate-fade-in-up" style="max-height: 900px;">
+        <div class="max-w-[380px] w-full bg-white dark:bg-carddark rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-800 animate-fade-in-up p-6 md:p-8">
             
-            <div class="hidden lg:flex bg-primary text-white p-8 flex-col justify-center items-center relative overflow-hidden h-full min-h-[500px]">
-                <div class="absolute top-[-50px] left-[-50px] w-64 h-64 rounded-full bg-secondary/20 blur-3xl animate-float"></div>
-                <div class="absolute bottom-[-50px] right-[-50px] w-80 h-80 rounded-full bg-secondary/10 blur-3xl animate-float" style="animation-delay: 2s"></div>
-
-                <div class="relative z-10 text-center mb-8">
-                    <div class="mb-6 inline-flex items-center justify-center w-24 h-24 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 animate-float">
-                        <i class="fas fa-truck-loading text-4xl text-secondary"></i>
-                    </div>
-                    
-                    <h2 class="text-3xl font-black mb-2">Move With Confidence</h2>
-                    <p class="text-sm mb-8 opacity-80 max-w-xs mx-auto">Join 10,000+ families starting their new chapter with GrowwRelocate.</p>
-                </div>
-                
-                <div class="relative z-10 w-full max-w-xs">
-                    <ul class="space-y-4 text-left text-xs">
-                        <li class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm transition hover:bg-white/10">
-                            <div class="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
-                                <i class="fas fa-clock text-secondary"></i>
-                            </div>
-                            <div>
-                                <span class="font-bold block text-white">On-Time Arrival</span>
-                                <span class="text-[10px] text-white/60">Punctuality guaranteed</span>
-                            </div>
-                        </li>
-                        <li class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm transition hover:bg-white/10">
-                            <div class="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
-                                <i class="fas fa-box-open text-secondary"></i>
-                            </div>
-                            <div>
-                                <span class="font-bold block text-white">Professional Packing</span>
-                                <span class="text-[10px] text-white/60">High-quality materials</span>
-                            </div>
-                        </li>
-                        <li class="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm transition hover:bg-white/10">
-                            <div class="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
-                                <i class="fas fa-shield-alt text-secondary"></i>
-                            </div>
-                            <div>
-                                <span class="font-bold block text-white">Fully Insured</span>
-                                <span class="text-[10px] text-white/60">100% safety coverage</span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
+            <div class="mb-5 text-center flex-shrink-0 relative z-10">
+                <h2 id="authTitle" class="text-xl font-black text-primary dark:text-white mb-1">Welcome Back</h2>
+                <p id="authSubtitle" class="text-gray-500 dark:text-gray-400 text-xs">Sign in to manage your moves</p>
             </div>
 
-            <div class="p-6 sm:p-8 flex flex-col justify-center h-full">
-                <div class="mb-6 text-center flex-shrink-0">
-                    <h2 class="text-2xl font-black text-primary dark:text-white mb-1">Welcome Back</h2>
-                    <p class="text-gray-500 dark:text-gray-400 text-sm">Manage your moves and quotes</p>
-                </div>
-
-                <div class="flex gap-2 mb-6 bg-gray-100 dark:bg-slate-900 p-1.5 rounded-xl flex-shrink-0">
-                    <button class="flex-1 py-2 px-3 rounded-lg font-bold transition-all duration-300 bg-secondary text-primary text-sm shadow-md" id="loginTab" onclick="showTab('login')">
-                        Login
-                    </button>
-                    <button class="flex-1 py-2 px-3 rounded-lg font-bold transition-all duration-300 text-gray-500 dark:text-gray-400 hover:bg-white dark:hover:bg-slate-800 text-sm" id="signupTab" onclick="showTab('signup')">
-                        Sign Up
-                    </button>
-                </div>
-
-                <div class="flex-1">
-                    
-                    <div id="loginForm" class="space-y-4">
-                        <form id="loginFormElement" class="space-y-4">
+            <div class="relative z-10 w-full mx-auto">
+                
+                <div id="loginForm" class="space-y-4">
+                    <form id="loginFormElement" class="space-y-4">
+                        <div class="space-y-3">
                             <div>
-                                <label class="block text-primary dark:text-white font-bold mb-1.5 text-xs">Email Address</label>
+                                <label class="block text-primary dark:text-gray-300 font-bold mb-1 text-[10px] uppercase tracking-wider">Email Address</label>
                                 <div class="relative">
-                                    <i class="fas fa-envelope absolute top-1/2 -translate-y-1/2 text-gray-400 left-3"></i>
-                                    <input type="email" placeholder="client@home.com" required class="form-input" id="loginEmail">
+                                    <i class="fas fa-envelope absolute top-1/2 -translate-y-1/2 text-gray-400 left-3 text-xs"></i>
+                                    <input type="email" placeholder="john@example.com" required class="form-input" id="loginEmail">
                                 </div>
                             </div>
 
                             <div>
-                                <label class="block text-primary dark:text-white font-bold mb-1.5 text-xs">Password</label>
+                                <label class="block text-primary dark:text-gray-300 font-bold mb-1 text-[10px] uppercase tracking-wider">Password</label>
                                 <div class="relative">
-                                    <i class="fas fa-lock absolute top-1/2 -translate-y-1/2 text-gray-400 left-3"></i>
+                                    <i class="fas fa-lock absolute top-1/2 -translate-y-1/2 text-gray-400 left-3 text-xs"></i>
                                     <input type="password" id="loginPassword" placeholder="Enter password" required class="form-input">
                                 </div>
                             </div>
+                        </div>
 
-                            <div class="flex items-center justify-between text-xs">
-                                <label class="flex items-center gap-2 cursor-pointer">
-                                    <input type="checkbox" class="w-4 h-4 text-secondary rounded focus:ring-secondary border-gray-300">
-                                    <span class="text-gray-600 dark:text-gray-400">Remember me</span>
-                                </label>
-                                <a href="#" class="text-secondary font-bold hover:underline" onclick="showPasswordReset()">Forgot Password?</a>
-                            </div>
+                        <div class="flex items-center justify-between text-[10px] font-medium">
+                            <label class="flex items-center gap-1.5 cursor-pointer">
+                                <input type="checkbox" class="w-3 h-3 text-secondary rounded focus:ring-secondary border-gray-300 bg-gray-50 dark:bg-black/20 dark:border-gray-600">
+                                <span class="text-gray-600 dark:text-gray-400">Remember me</span>
+                            </label>
+                            <a href="#" class="text-secondary hover:text-primary dark:hover:text-white font-bold transition-colors" onclick="showPasswordReset()">Forgot Password?</a>
+                        </div>
 
-                            <button type="submit" class="w-full bg-primary hover:bg-primary-light text-white py-3 rounded-xl font-bold text-sm transition-all duration-300 shadow-lg transform hover:-translate-y-0.5" id="loginButton">
-                                Login Securely
-                            </button>
+                        <button type="submit" class="w-full bg-secondary hover:bg-[#D97706] text-primary py-2 rounded-lg font-bold text-xs transition-all duration-300 shadow-md transform hover:-translate-y-0.5 border border-transparent" id="loginButton">
+                            Login Securely
+                        </button>
+                    </form>
 
-                            <div class="mt-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                                <h4 class="font-bold text-secondary mb-2 flex items-center gap-1.5 text-xs uppercase tracking-wide">
-                                    <i class="fas fa-key"></i> Demo Access
-                                </h4>
-                                <div class="grid grid-cols-2 gap-2 text-xs">
-                                    <div class="cursor-pointer hover:bg-white dark:hover:bg-slate-800 p-2 rounded transition border border-transparent hover:border-gray-200 dark:hover:border-slate-600" onclick="demoLogin('client@home.com', 'client123')">
-                                        <span class="text-gray-500 block">User:</span>
-                                        <span class="font-mono text-primary dark:text-white font-semibold">client@home.com</span>
-                                    </div>
-                                    <div class="cursor-pointer hover:bg-white dark:hover:bg-slate-800 p-2 rounded transition border border-transparent hover:border-gray-200 dark:hover:border-slate-600" onclick="demoLogin('admin@gr.com', 'admin123')">
-                                        <span class="text-gray-500 block">Admin:</span>
-                                        <span class="font-mono text-primary dark:text-white font-semibold">admin@gr.com</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </form>
+                    <div class="relative flex items-center py-1">
+                        <div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+                        <span class="flex-shrink-0 mx-3 text-gray-400 text-[10px] font-medium uppercase">Or continue with</span>
+                        <div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
                     </div>
 
-                    <div id="signupForm" class="space-y-4 hidden">
-                        <form id="signupFormElement" class="space-y-4">
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-primary dark:text-white font-bold mb-1.5 text-xs">First Name</label>
-                                    <div class="relative">
-                                        <i class="fas fa-user absolute top-1/2 -translate-y-1/2 text-gray-400 left-3"></i>
-                                        <input type="text" placeholder="John" required class="form-input" id="firstName">
-                                    </div>
-                                </div>
-                                <div>
-                                    <label class="block text-primary dark:text-white font-bold mb-1.5 text-xs">Last Name</label>
-                                    <div class="relative">
-                                        <i class="fas fa-user absolute top-1/2 -translate-y-1/2 text-gray-400 left-3"></i>
-                                        <input type="text" placeholder="Doe" required class="form-input" id="lastName">
-                                    </div>
-                                </div>
-                            </div>
+                    <button class="social-btn">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-3.5 h-3.5" alt="Google">
+                        Google
+                    </button>
 
-                            <div>
-                                <label class="block text-primary dark:text-white font-bold mb-1.5 text-xs">Email Address</label>
-                                <div class="relative">
-                                    <i class="fas fa-envelope absolute top-1/2 -translate-y-1/2 text-gray-400 left-3"></i>
-                                    <input type="email" placeholder="john@example.com" required class="form-input" id="signupEmail">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-primary dark:text-white font-bold mb-1.5 text-xs">Password</label>
-                                <div class="relative">
-                                    <i class="fas fa-lock absolute top-1/2 -translate-y-1/2 text-gray-400 left-3"></i>
-                                    <input type="password" id="signupPassword" placeholder="Create password" required class="form-input">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-primary dark:text-white font-bold mb-1.5 text-xs">Confirm Password</label>
-                                <div class="relative">
-                                    <i class="fas fa-lock absolute top-1/2 -translate-y-1/2 text-gray-400 left-3"></i>
-                                    <input type="password" id="confirmPassword" placeholder="Repeat password" required class="form-input">
-                                </div>
-                            </div>
-
-                            <button type="submit" class="w-full bg-secondary hover:bg-secondary-dark text-primary py-3 rounded-xl font-bold text-sm transition-all duration-300 shadow-lg transform hover:-translate-y-0.5" id="signupButton">
-                                Create Account
-                            </button>
-                        </form>
-                    </div>
-
+                    <p class="text-center text-[11px] text-gray-600 dark:text-gray-400 mt-2">
+                        Don't have an account? 
+                        <a href="#" onclick="toggleAuthMode('signup')" class="text-secondary hover:text-primary dark:hover:text-white font-bold transition-colors ml-1">Sign Up</a>
+                    </p>
                 </div>
-            </div>
 
+                <div id="signupForm" class="space-y-3 hidden">
+                    <form id="signupFormElement" class="space-y-3">
+                        
+                        <div>
+                            <label class="block text-primary dark:text-gray-300 font-bold mb-1 text-[10px] uppercase tracking-wider">First Name</label>
+                            <div class="relative">
+                                <i class="fas fa-user absolute top-1/2 -translate-y-1/2 text-gray-400 left-3 text-xs"></i>
+                                <input type="text" placeholder="John" required class="form-input" id="firstName">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-primary dark:text-gray-300 font-bold mb-1 text-[10px] uppercase tracking-wider">Last Name</label>
+                            <div class="relative">
+                                <i class="fas fa-user absolute top-1/2 -translate-y-1/2 text-gray-400 left-3 text-xs"></i>
+                                <input type="text" placeholder="Doe" required class="form-input" id="lastName">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-primary dark:text-gray-300 font-bold mb-1 text-[10px] uppercase tracking-wider">Email Address</label>
+                            <div class="relative">
+                                <i class="fas fa-envelope absolute top-1/2 -translate-y-1/2 text-gray-400 left-3 text-xs"></i>
+                                <input type="email" placeholder="john@example.com" required class="form-input" id="signupEmail">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-primary dark:text-gray-300 font-bold mb-1 text-[10px] uppercase tracking-wider">Password</label>
+                            <div class="relative">
+                                <i class="fas fa-lock absolute top-1/2 -translate-y-1/2 text-gray-400 left-3 text-xs"></i>
+                                <input type="password" id="signupPassword" placeholder="Create password" required class="form-input">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-primary dark:text-gray-300 font-bold mb-1 text-[10px] uppercase tracking-wider">Confirm Password</label>
+                            <div class="relative">
+                                <i class="fas fa-lock absolute top-1/2 -translate-y-1/2 text-gray-400 left-3 text-xs"></i>
+                                <input type="password" id="confirmPassword" placeholder="Repeat password" required class="form-input">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-secondary hover:bg-[#D97706] text-primary py-2 mt-1 rounded-lg font-bold text-xs transition-all duration-300 shadow-md transform hover:-translate-y-0.5 border border-transparent" id="signupButton">
+                            Create Account
+                        </button>
+                    </form>
+
+                    <div class="relative flex items-center py-1">
+                        <div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+                        <span class="flex-shrink-0 mx-3 text-gray-400 text-[10px] font-medium uppercase">Or sign up with</span>
+                        <div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
+                    </div>
+
+                    <button class="social-btn">
+                        <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-3.5 h-3.5" alt="Google">
+                        Google
+                    </button>
+
+                    <p class="text-center text-[11px] text-gray-600 dark:text-gray-400 mt-1">
+                        Already have an account? 
+                        <a href="#" onclick="toggleAuthMode('login')" class="text-secondary hover:text-primary dark:hover:text-white font-bold transition-colors ml-1">Log In</a>
+                    </p>
+                </div>
+
+            </div>
         </div>
     </section>
 
-    <div id="passwordResetModal" class="fixed inset-0 bg-primary/80 backdrop-blur-sm flex items-center justify-center z-[100] hidden p-4">
-        <div class="bg-white dark:bg-card-dark rounded-2xl p-6 max-w-md w-full shadow-2xl transform transition-all duration-300 scale-95 border border-white/20">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-bold text-primary dark:text-white">Reset Password</h3>
+    <div id="passwordResetModal" class="fixed inset-0 bg-primary/90 backdrop-blur-sm flex items-center justify-center z-[100] hidden p-4">
+        <div class="bg-white dark:bg-carddark rounded-xl p-6 max-w-sm w-full shadow-2xl transform transition-all duration-300 scale-95 border border-gray-100 dark:border-gray-700 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-secondary"></div>
+            
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-black text-primary dark:text-white">Reset Password</h3>
                 <button onclick="closePasswordReset()" class="text-gray-400 hover:text-secondary transition-colors">
-                    <i class="fas fa-times text-xl"></i>
+                    <i class="fas fa-times text-lg"></i>
                 </button>
             </div>
-            <p class="text-gray-600 dark:text-gray-400 mb-4 text-sm">
+            
+            <p class="text-gray-600 dark:text-gray-400 mb-5 text-xs leading-relaxed">
                 Enter your email address and we'll send you a link to reset your password.
             </p>
-            <div class="space-y-4">
+            
+            <div class="space-y-3">
                 <div class="relative">
-                    <i class="fas fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-sm"></i>
+                    <i class="fas fa-envelope absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
                     <input type="email" placeholder="your@email.com" class="form-input" id="resetEmail">
                 </div>
-                <button onclick="sendResetLink()" class="w-full bg-secondary hover:bg-secondary-dark text-primary py-2.5 rounded-lg font-bold transition-all duration-300 text-sm">
+                <button onclick="sendResetLink(event)" class="w-full bg-secondary hover:bg-[#D97706] text-primary py-2 rounded-lg font-bold transition-all duration-300 text-xs shadow-md">
                     Send Reset Link
                 </button>
             </div>
@@ -372,49 +310,29 @@
             htmlElement.setAttribute("dir", "rtl");
         }
 
-        // 3. Tab Switch Logic
-        function showTab(tabName) {
-            const loginTab = document.getElementById('loginTab');
-            const signupTab = document.getElementById('signupTab');
+        // 3. Auth Form Switch Logic
+        function toggleAuthMode(mode) {
+            event.preventDefault(); 
+            
             const loginForm = document.getElementById('loginForm');
             const signupForm = document.getElementById('signupForm');
+            const title = document.getElementById('authTitle');
+            const subtitle = document.getElementById('authSubtitle');
 
-            // Active/Inactive styles
-            const activeClasses = ['bg-secondary', 'text-primary', 'shadow-md'];
-            const inactiveClasses = ['text-gray-500', 'dark:text-gray-400', 'hover:bg-white', 'dark:hover:bg-slate-800'];
-
-            if (tabName === 'login') {
-                loginTab.classList.add(...activeClasses);
-                loginTab.classList.remove(...inactiveClasses);
-                
-                signupTab.classList.remove(...activeClasses);
-                signupTab.classList.add(...inactiveClasses);
-                
-                loginForm.classList.remove('hidden');
-                signupForm.classList.add('hidden');
-            } else {
-                signupTab.classList.add(...activeClasses);
-                signupTab.classList.remove(...inactiveClasses);
-                
-                loginTab.classList.remove(...activeClasses);
-                loginTab.classList.add(...inactiveClasses);
-                
-                signupForm.classList.remove('hidden');
+            if (mode === 'signup') {
                 loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                title.innerText = "Create an Account";
+                subtitle.innerText = "Start your journey with GrowwRelocate";
+            } else {
+                signupForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                title.innerText = "Welcome Back";
+                subtitle.innerText = "Sign in to manage your moves";
             }
         }
 
-        // 4. Demo Login
-        function demoLogin(email, password) {
-            document.getElementById('loginEmail').value = email;
-            document.getElementById('loginPassword').value = password;
-            // Visual feedback
-            const btn = document.getElementById('loginButton');
-            btn.classList.add('ring-2', 'ring-secondary', 'ring-offset-2');
-            setTimeout(() => btn.classList.remove('ring-2', 'ring-secondary', 'ring-offset-2'), 400);
-        }
-
-        // 5. Modal Logic
+        // 4. Modal Logic
         function showPasswordReset() {
             event.preventDefault();
             document.getElementById('passwordResetModal').classList.remove('hidden');
@@ -430,32 +348,39 @@
             }, 300);
         }
 
-        function sendResetLink() {
+        function sendResetLink(event) {
             const btn = event.target;
             const originalText = btn.textContent;
-            btn.textContent = 'Sending...';
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Sending...';
             setTimeout(() => {
-                alert('Reset link sent!');
+                alert('Reset link sent to your email!');
                 btn.textContent = originalText;
                 closePasswordReset();
             }, 1000);
         }
 
-        // 6. Login Simulation
+        // 5. Login Submission Simulation
         document.getElementById('loginFormElement').addEventListener('submit', function(e) {
             e.preventDefault();
             const btn = document.getElementById('loginButton');
-            const email = document.getElementById('loginEmail').value;
             
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Authenticating...';
             
             setTimeout(() => {
-                // Determine redirection based on email
-                if(email.includes('admin')) {
-                    window.location.href = 'admin-dashboard.html';
-                } else {
-                    window.location.href = 'user-dashboard.html';
-                }
+                window.location.href = 'user-dashboard.html';
+            }, 1500);
+        });
+
+        // 6. Sign Up Submission Simulation
+        document.getElementById('signupFormElement').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('signupButton');
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Creating...';
+            
+            setTimeout(() => {
+                alert('Account created successfully!');
+                window.location.href = 'user-dashboard.html';
             }, 1500);
         });
     </script>
